@@ -1,0 +1,49 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Persona Proxy",
+    "version": "1.0.0",
+    "description": "Catch-all proxy to logserver with API key auth and 1 rps rate limit."
+  },
+  "paths": {
+    "/(.*)": {
+      "x-zuplo-path": { "pathMode": "url-pattern" },
+      "get": {
+        "summary": "Forward GET to logserver with 1 rps per API key",
+        "operationId": "forward-get",
+        "x-zuplo-route": {
+          "policies": {
+            "inbound": ["api-key-auth", "rps-1-per-key", "upstream-real-auth"]
+          },
+          "handler": {
+            "export": "urlForwardHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "baseUrl": "${env.LOGSERVER_URL}",
+              "forwardSearch": true,
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Forward POST to logserver with 1 rps per API key",
+        "operationId": "forward-post",
+        "x-zuplo-route": {
+          "policies": {
+            "inbound": ["api-key-auth", "rps-1-per-key", "upstream-real-auth"]
+          },
+          "handler": {
+            "export": "urlForwardHandler",
+            "module": "$import(@zuplo/runtime)",
+            "options": {
+              "baseUrl": "${env.LOGSERVER_URL}",
+              "forwardSearch": true,
+              "followRedirects": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

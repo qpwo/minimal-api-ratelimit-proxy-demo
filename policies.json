@@ -1,0 +1,49 @@
+{
+  "policies": [
+    {
+      "name": "api-key-auth",
+      "policyType": "api-key-inbound",
+      "handler": {
+        "export": "ApiKeyInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "allowUnauthenticatedRequests": false,
+          "cacheTtlSeconds": 60
+        }
+      }
+    },
+    {
+      "name": "rps-1-per-key",
+      "policyType": "complex-rate-limit-inbound",
+      "handler": {
+        "export": "ComplexRateLimitInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "rateLimitBy": "user",
+          "timeWindowMinutes": 0.0167,
+          "limits": {
+            "requests": 1
+          },
+          "headerMode": "retry-after"
+        }
+      }
+    },
+    {
+      "name": "upstream-real-auth",
+      "policyType": "set-headers-inbound",
+      "handler": {
+        "export": "SetHeadersInboundPolicy",
+        "module": "$import(@zuplo/runtime)",
+        "options": {
+          "headers": [
+            {
+              "name": "Authorization",
+              "value": "Bearer $env(REAL_SECRET_KEY)",
+              "overwrite": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
