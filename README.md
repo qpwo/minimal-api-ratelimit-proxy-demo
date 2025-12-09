@@ -1,5 +1,7 @@
 # Rate Limit Proxy Demo
 
+This is a minimal demonstration of how to use zuplo.com to add rate limits to APIs that do not support per-key limits.
+
 ```bash
 brew install ngrok
 ngrok http 43421 # terminal tab 1
@@ -19,3 +21,4 @@ python logserver.py secret_hsdfnkjgnirnueh # terminal tab 2
     - copy deployment url from top right. example: https://....d2.zuplo.dev
 - Copy Bob's Key and your Zuplo URL below
 - `python spammer.py https://....d2.zuplo.dev zpka_...`
+- The first few requests go through then spammer gets blocked!
